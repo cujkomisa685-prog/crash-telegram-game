@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Crash</title>
+</head>
+<body style="text-align:center;font-family:sans-serif;">
+<h1>🚀 CRASH</h1>
+<h2 id="m">1.00x</h2>
+<button onclick="start()">START</button>
+<button onclick="cash()">CASH OUT</button>
+
+<script>
+let t;
+function start(){
+ fetch("/start",{method:"POST"});
+ t=setInterval(()=>{
+  fetch("/state").then(r=>r.json()).then(d=>{
+   if(!d.active){
+    if(d.crashed) alert("💥 "+d.point+"x");
+    clearInterval(t);
+    return;
+   }
+   m.innerText=d.multiplier+"x";
+  });
+ },500);
+}
+function cash(){
+ alert("✅ WIN");
+ clearInterval(t);
+}
+</script>
+</body>
+</html>
